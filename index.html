@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Covoiturage – Séminaire Immo &amp; Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F1; --card:#FFFFFF; --line:#E9E0D0; --soft:#F4EDE1;
+    --ink:#3B2E22; --muted:#8B7B67; --gold:#A8824A; --gold-d:#8C6A37; --brown:#4A3826;
+    --ok:#4E7A4A; --ok-bg:#EAF2E6; --warn:#A6462F; --warn-bg:#F8E9E3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+  header{text-align:center;padding:48px 20px 28px}
+  .ring{width:46px;height:46px;border:1.5px solid var(--gold);border-radius:50%;margin:0 auto 14px;display:grid;place-items:center}
+  .ring:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .eyebrow{letter-spacing:.35em;font-size:12px;color:var(--gold-d);text-transform:uppercase;font-weight:600}
+  h1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(34px,6vw,52px);margin:8px 0 6px;color:var(--brown);line-height:1.1}
+  .rule{width:120px;height:1px;background:var(--gold);margin:16px auto;opacity:.6}
+  .sub{color:var(--muted);max-width:560px;margin:0 auto}
+  .addr{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
+  .addr:hover{border-color:var(--gold)}
+  h2{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--brown);margin:40px 0 4px;font-weight:700}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:36px;line-height:1;color:var(--brown)}
+  .stat span{font-size:13px;color:var(--muted)}
+  .stat.alert{background:var(--warn-bg);border-color:#EBC9BD}.stat.alert b{color:var(--warn)}
+  .stat.good{background:var(--ok-bg);border-color:#CFE0C8}.stat.good b{color:var(--ok)}
+  .cta{display:flex;justify-content:center;margin:26px 0 0}
+  button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+  button:hover{border-color:var(--gold)}
+  .primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600;padding:12px 26px;font-size:15px}
+  .primary:hover{background:var(--gold-d);border-color:var(--gold-d)}
+  .link{border:none;background:none;color:var(--gold-d);padding:2px 6px;font-size:13px}
+  .link.del{color:var(--warn)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:20px;display:none}
+  .panel.open{display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--brown);margin-bottom:5px}
+  input,select{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#FFFDF9;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #A8824A22}
+  .check{display:flex;gap:10px;align-items:center;margin:18px 0 6px;padding:12px 14px;background:var(--soft);border-radius:10px;font-weight:600;color:var(--brown);cursor:pointer}
+  .check input{width:18px;height:18px;accent-color:var(--gold)}
+  .driver{display:none;margin-top:10px}.driver.on{display:grid}
+  .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+  .cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .car{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .car h3{margin:0;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--brown)}
+  .meta{font-size:13.5px;color:var(--muted)}
+  .badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+  .b-ok{background:var(--ok-bg);color:var(--ok)}.b-full{background:var(--warn-bg);color:var(--warn)}
+  .b-gold{background:var(--soft);color:var(--gold-d)}
+  .seats{display:flex;gap:5px}
+  .seat{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--gold);background:transparent}
+  .seat.taken{background:var(--gold)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:var(--soft);border-radius:999px;padding:4px 6px 4px 12px;font-size:13.5px;display:inline-flex;align-items:center;gap:4px}
+  .chip small{color:var(--muted)}
+  .chip button{border:none;background:none;padding:0 6px;color:var(--muted);font-size:15px;line-height:1}
+  .chip button:hover{color:var(--warn)}
+  .car select{font-size:13.5px;padding:7px 9px}
+  .empty{color:var(--muted);font-style:italic;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+  th{background:var(--soft);color:var(--brown);text-align:left;font-weight:600;padding:10px 12px;font-size:13px}
+  td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}
+  td select{min-width:150px;padding:6px 8px;font-size:13.5px}
+  tr.nocar td{background:#FDF6F2}
+  .tablewrap{overflow-x:auto}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--brown);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:50px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="ring"></div>
+    <div class="eyebrow">Séminaire Immo &amp; Business</div>
+    <h1>Qui part avec qui ?</h1>
+    <div class="rule"></div>
+    <p class="sub">Indique d'où tu viens et à quelle heure tu arrives. Si tu as une voiture, propose tes places. Sinon, monte dans une voiture qui a encore de la place.</p>
+    <a class="addr" href="https://www.google.com/maps/search/?api=1&query=370+M%C3%A9tairie+Basse+81500+Marzens" target="_blank" rel="noopener">📍 370 Métairie Basse, 81500 Marzens</a>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="cta"><button class="primary" id="openForm">+ Je m'inscris</button></div>
+
+  <div class="panel" id="panel">
+    <h2 style="margin-top:0" id="formTitle">Mon inscription</h2>
+    <form id="form" autocomplete="off">
+      <input type="hidden" name="id">
+      <div class="grid">
+        <div><label>Prénom *</label><input name="prenom" required maxlength="40" placeholder="Ex. Julie"></div>
+        <div><label>Je viens de</label><input name="vientDe" maxlength="60" placeholder="Ex. Lyon"></div>
+        <div><label>J'arrive</label>
+          <select name="arriveA"><option value="">—</option><option>Gare</option><option>Aéroport</option><option>En voiture</option></select></div>
+        <div><label>Lieu d'arrivée</label><input name="lieu" maxlength="80" placeholder="Ex. Toulouse-Matabiau"></div>
+        <div><label>Heure d'arrivée</label><input type="time" name="heure"></div>
+      </div>
+      <label class="check"><input type="checkbox" name="conducteur" id="isDriver"> Je conduis et je peux emmener des personnes</label>
+      <div class="grid driver" id="driverFields">
+        <div><label>Places passagers (hors moi)</label><input type="number" name="places" min="0" max="8" value="3"></div>
+        <div><label>Je pars de / je passe par</label><input name="departDe" maxlength="80" placeholder="Ex. Aéroport Blagnac"></div>
+        <div><label>Heure de départ</label><input type="time" name="heureDepart"></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="cancel">Annuler</button>
+        <button type="submit" class="primary" style="padding:9px 22px">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+
+  <h2>Les voitures</h2>
+  <p class="hint">Pour monter dans une voiture, choisis ton prénom dans la liste « Ajouter un passager ».</p>
+  <div class="cars" id="cars"></div>
+
+  <h2>Sans voiture pour l'instant</h2>
+  <p class="hint">Les personnes sont triées par lieu puis par heure d'arrivée, pour voir facilement qui peut partir ensemble.</p>
+  <div id="nocar"></div>
+
+  <h2>Tous les participants</h2>
+  <p class="hint">Clique sur « Modifier » pour corriger tes informations.</p>
+  <div class="tablewrap"><table id="table"></table></div>
+
+  <footer>Page mise à jour automatiquement toutes les 20 secondes.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "/api/people";
+let people = [];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2600); };
+
+async function load() {
+  try {
+    const r = await fetch(API, { cache: "no-store" });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error);
+    people = j; render();
+  } catch (e) { toast(e.message || "Impossible de charger les données"); }
+}
+async function post(body) {
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { toast(j.error || "Erreur"); await load(); return false; }
+  await load(); return true;
+}
+
+const drivers = () => people.filter((p) => p.conducteur).sort((a, b) => (a.heureDepart || "99").localeCompare(b.heureDepart || "99"));
+const passengersOf = (id) => people.filter((p) => p.voiture === id);
+const free = (d) => d.places - passengersOf(d.id).length;
+const noCar = () => people.filter((p) => !p.conducteur && !p.voiture)
+  .sort((a, b) => (a.lieu || "zz").localeCompare(b.lieu || "zz", "fr") || (a.heure || "99").localeCompare(b.heure || "99"));
+const arrival = (p) => [p.arriveA, p.lieu].filter(Boolean).join(" · ") + (p.heure ? " · " + p.heure : "");
+
+function render() {
+  const d = drivers(), nc = noCar();
+  const freeSeats = d.reduce((s, x) => s + Math.max(0, free(x)), 0);
+  $("#stats").innerHTML = `
+    <div class="stat"><b>${people.length}</b><span>inscrits</span></div>
+    <div class="stat"><b>${d.length}</b><span>voitures</span></div>
+    <div class="stat ${freeSeats ? "good" : ""}"><b>${freeSeats}</b><span>places libres</span></div>
+    <div class="stat ${nc.length ? "alert" : (people.length ? "good" : "")}"><b>${nc.length}</b><span>sans voiture</span></div>`;
+
+  $("#cars").innerHTML = d.length ? d.map((c) => {
+    const ps = passengersOf(c.id), f = c.places - ps.length;
+    const opts = nc.map((p) => `<option value="${p.id}">${esc(p.prenom)}${p.lieu ? " – " + esc(p.lieu) : ""}${p.heure ? " " + p.heure : ""}</option>`).join("");
+    return `<div class="car">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+        <h3>Voiture de ${esc(c.prenom)}</h3>
+        <span class="badge ${f > 0 ? "b-ok" : "b-full"}">${f > 0 ? f + " place" + (f > 1 ? "s" : "") + " libre" + (f > 1 ? "s" : "") : "Complète"}</span>
+      </div>
+      <div class="meta">${c.departDe ? "Départ : " + esc(c.departDe) : "Départ : à préciser"}${c.heureDepart ? " · " + c.heureDepart : ""}</div>
+      <div class="seats">${Array.from({ length: c.places }, (_, i) => `<span class="seat ${i < ps.length ? "taken" : ""}"></span>`).join("")}</div>
+      <div class="chips">${ps.map((p) => `<span class="chip">${esc(p.prenom)} ${p.heure ? `<small>${p.heure}</small>` : ""}<button title="Retirer" onclick="assign('${p.id}','')">×</button></span>`).join("") || `<span class="meta">Aucun passager pour l'instant</span>`}</div>
+      ${f > 0 && nc.length ? `<select onchange="if(this.value)assign(this.value,'${c.id}')"><option value="">+ Ajouter un passager…</option>${opts}</select>` : ""}
+    </div>`;
+  }).join("") : `<div class="empty">Aucune voiture pour l'instant. Si tu conduis, inscris-toi en cochant « Je conduis ».</div>`;
+
+  $("#nocar").innerHTML = nc.length ? `<div class="chips">${nc.map((p) => `<span class="chip" style="padding-right:12px;background:var(--warn-bg)">${esc(p.prenom)} <small>${esc(arrival(p))}</small></span>`).join("")}</div>`
+    : `<div class="empty">${people.length ? "Tout le monde a une voiture 🎉" : "Personne n'est encore inscrit."}</div>`;
+
+  const carOpts = (p) => `<option value="">— Aucune —</option>` + d.map((c) => {
+    const ok = free(c) > 0 || p.voiture === c.id;
+    return `<option value="${c.id}" ${p.voiture === c.id ? "selected" : ""} ${ok ? "" : "disabled"}>${esc(c.prenom)}${ok ? "" : " (complète)"}</option>`;
+  }).join("");
+  const sorted = [...people].sort((a, b) => a.prenom.localeCompare(b.prenom, "fr"));
+  $("#table").innerHTML = `<tr><th>Prénom</th><th>Vient de</th><th>Arrivée</th><th>Voiture</th><th></th></tr>` +
+    (sorted.map((p) => `<tr class="${!p.conducteur && !p.voiture ? "nocar" : ""}">
+      <td><b>${esc(p.prenom)}</b></td>
+      <td>${esc(p.vientDe)}</td>
+      <td>${esc(arrival(p))}</td>
+      <td>${p.conducteur ? `<span class="badge b-gold">🚗 Conducteur · ${p.places} pl.</span>` : `<select onchange="assign('${p.id}',this.value)">${carOpts(p)}</select>`}</td>
+      <td style="white-space:nowrap"><button class="link" onclick="edit('${p.id}')">Modifier</button><button class="link del" onclick="del('${p.id}')">Supprimer</button></td>
+    </tr>`).join("") || `<tr><td colspan="5" class="meta" style="text-align:center;padding:20px">Personne n'est encore inscrit.</td></tr>`);
+}
+
+async function assign(id, voiture) {
+  const p = people.find((x) => x.id === id); if (!p) return;
+  if (await post({ action: "upsert", person: { ...p, voiture } })) toast(voiture ? `${p.prenom} est ajouté(e) à la voiture` : `${p.prenom} est retiré(e) de la voiture`);
+}
+async function del(id) {
+  const p = people.find((x) => x.id === id);
+  if (p && confirm(`Supprimer ${p.prenom} de la liste ?`) && await post({ action: "delete", id })) toast("Supprimé");
+}
+
+const form = $("#form"), panel = $("#panel");
+const syncDriver = () => $("#driverFields").classList.toggle("on", $("#isDriver").checked);
+$("#isDriver").addEventListener("change", syncDriver);
+function openForm(p) {
+  form.reset();
+  $("#formTitle").textContent = p ? `Modifier : ${p.prenom}` : "Mon inscription";
+  if (p) for (const [k, v] of Object.entries(p)) { const el = form.elements[k]; if (!el) continue; el.type === "checkbox" ? (el.checked = !!v) : (el.value = v ?? ""); }
+  else form.elements.id.value = "";
+  syncDriver(); panel.classList.add("open"); panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  form.elements.prenom.focus({ preventScroll: true });
+}
+function edit(id) { openForm(people.find((x) => x.id === id)); }
+$("#openForm").onclick = () => openForm(null);
+$("#cancel").onclick = () => panel.classList.remove("open");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(form));
+  const old = people.find((x) => x.id === f.id);
+  const person = { ...f, conducteur: $("#isDriver").checked, voiture: old ? old.voiture : "" };
+  if (await post({ action: "upsert", person })) { panel.classList.remove("open"); toast("C'est enregistré ✔"); }
+});
+
+load(); setInterval(() => { if (!panel.classList.contains("open")) load(); }, 20000);
+</script>
+</body>
+</html>
